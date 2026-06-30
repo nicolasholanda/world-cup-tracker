@@ -3,13 +3,13 @@ package com.github.nicolasholanda.worldcuptracker.model.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
-import java.time.Instant;
-
 @Data
 public class Game {
 
-    @JsonProperty("_id")
     private String id;
+
+    @JsonProperty("_id")
+    private String mongoId;
 
     @JsonProperty("home_team_id")
     private String homeTeamId;
@@ -30,7 +30,7 @@ public class Game {
     private String awayScorers;
 
     private String group;
-    private Integer matchday;
+    private String matchday;
 
     @JsonProperty("local_date")
     private String localDate;
@@ -41,7 +41,6 @@ public class Game {
     @JsonProperty("stadium_id")
     private String stadiumId;
 
-    private Instant date;
     private String finished;
 
     @JsonProperty("time_elapsed")
@@ -49,13 +48,21 @@ public class Game {
 
     private String type;
 
+    @JsonProperty("home_team_name_en")
+    private String homeTeamNameEn;
+
+    @JsonProperty("home_team_name_fa")
+    private String homeTeamNameFa;
+
+    @JsonProperty("away_team_name_en")
+    private String awayTeamNameEn;
+
+    @JsonProperty("away_team_name_fa")
+    private String awayTeamNameFa;
+
     @JsonProperty("home_team_label")
     private String homeTeamLabel;
 
     @JsonProperty("away_team_label")
     private String awayTeamLabel;
-
-    private String homeTeam;
-    private String visitingTeam;
-    private Instant createdAt;
 }
