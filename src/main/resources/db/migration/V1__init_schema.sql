@@ -50,7 +50,9 @@ CREATE TABLE games (
     home_team_name_en VARCHAR,
     home_team_name_fa VARCHAR,
     away_team_name_en VARCHAR,
-    away_team_name_fa VARCHAR
+    away_team_name_fa VARCHAR,
+    home_team_label VARCHAR,
+    away_team_label VARCHAR
 );
 
 CREATE TABLE match_tables (

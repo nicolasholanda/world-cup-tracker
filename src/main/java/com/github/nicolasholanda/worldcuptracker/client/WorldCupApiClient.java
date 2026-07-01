@@ -1,9 +1,10 @@
 package com.github.nicolasholanda.worldcuptracker.client;
 
-import com.github.nicolasholanda.worldcuptracker.model.dto.Game;
-import com.github.nicolasholanda.worldcuptracker.model.dto.Group;
-import com.github.nicolasholanda.worldcuptracker.model.dto.Stadium;
-import com.github.nicolasholanda.worldcuptracker.model.dto.Team;
+import com.github.nicolasholanda.worldcuptracker.model.dto.GameDto;
+import com.github.nicolasholanda.worldcuptracker.model.dto.GroupDto;
+import com.github.nicolasholanda.worldcuptracker.model.dto.MatchTableDto;
+import com.github.nicolasholanda.worldcuptracker.model.dto.StadiumDto;
+import com.github.nicolasholanda.worldcuptracker.model.dto.TeamDto;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -18,7 +19,7 @@ public class WorldCupApiClient {
         this.restClient = restClient;
     }
 
-    public List<Group> getGroups() {
+    public List<GroupDto> getGroups() {
         GroupsEnvelope envelope = restClient.get()
                 .uri("/get/groups")
                 .retrieve()
@@ -26,23 +27,14 @@ public class WorldCupApiClient {
         return envelope == null || envelope.groups() == null ? List.of() : envelope.groups();
     }
 
-    public Group getGroupById(String id) {
-        GroupEnvelope envelope = restClient.get()
-                .uri("/get/group/{id}", id)
-                .retrieve()
-                .body(GroupEnvelope.class);
-        return envelope == null ? null : envelope.group();
-    }
-
-    public Group getGroupByName(String name) {
-        GroupEnvelope envelope = restClient.get()
+    public MatchTableDto getGroupByName(String name) {
+        return restClient.get()
                 .uri(builder -> builder.path("/get/group").queryParam("name", name).build())
                 .retrieve()
-                .body(GroupEnvelope.class);
-        return envelope == null ? null : envelope.group();
+                .body(MatchTableDto.class);
     }
 
-    public List<Team> getTeams() {
+    public List<TeamDto> getTeams() {
         TeamsEnvelope envelope = restClient.get()
                 .uri("/get/teams")
                 .retrieve()
@@ -50,7 +42,7 @@ public class WorldCupApiClient {
         return envelope == null || envelope.teams() == null ? List.of() : envelope.teams();
     }
 
-    public List<Team> getTeamsByGroup(String groupLetter) {
+    public List<TeamDto> getTeamsByGroup(String groupLetter) {
         TeamsEnvelope envelope = restClient.get()
                 .uri(builder -> builder.path("/get/teams").queryParam("group", groupLetter).build())
                 .retrieve()
@@ -58,7 +50,7 @@ public class WorldCupApiClient {
         return envelope == null || envelope.teams() == null ? List.of() : envelope.teams();
     }
 
-    public Team getTeamById(String id) {
+    public TeamDto getTeamById(String id) {
         TeamEnvelope envelope = restClient.get()
                 .uri("/get/team/{id}", id)
                 .retrieve()
@@ -66,7 +58,7 @@ public class WorldCupApiClient {
         return envelope == null ? null : envelope.team();
     }
 
-    public Team getTeamByName(String name) {
+    public TeamDto getTeamByName(String name) {
         TeamEnvelope envelope = restClient.get()
                 .uri(builder -> builder.path("/get/team").queryParam("name", name).build())
                 .retrieve()
@@ -74,7 +66,7 @@ public class WorldCupApiClient {
         return envelope == null ? null : envelope.team();
     }
 
-    public List<Game> getGames() {
+    public List<GameDto> getGames() {
         GamesEnvelope envelope = restClient.get()
                 .uri("/get/games")
                 .retrieve()
@@ -82,7 +74,7 @@ public class WorldCupApiClient {
         return envelope == null || envelope.games() == null ? List.of() : envelope.games();
     }
 
-    public Game getGameById(String id) {
+    public GameDto getGameById(String id) {
         GameEnvelope envelope = restClient.get()
                 .uri("/get/game/{id}", id)
                 .retrieve()
@@ -90,7 +82,7 @@ public class WorldCupApiClient {
         return envelope == null ? null : envelope.game();
     }
 
-    public List<Stadium> getStadiums() {
+    public List<StadiumDto> getStadiums() {
         StadiumsEnvelope envelope = restClient.get()
                 .uri("/get/stadiums")
                 .retrieve()
@@ -98,7 +90,7 @@ public class WorldCupApiClient {
         return envelope == null || envelope.stadiums() == null ? List.of() : envelope.stadiums();
     }
 
-    public Stadium getStadiumById(String id) {
+    public StadiumDto getStadiumById(String id) {
         StadiumEnvelope envelope = restClient.get()
                 .uri("/get/stadium/{id}", id)
                 .retrieve()
@@ -106,12 +98,11 @@ public class WorldCupApiClient {
         return envelope == null ? null : envelope.stadium();
     }
 
-    private record GroupEnvelope(Group group) {}
-    private record GroupsEnvelope(List<Group> groups) {}
-    private record TeamEnvelope(Team team) {}
-    private record TeamsEnvelope(List<Team> teams) {}
-    private record GameEnvelope(Game game) {}
-    private record GamesEnvelope(List<Game> games) {}
-    private record StadiumEnvelope(Stadium stadium) {}
-    private record StadiumsEnvelope(List<Stadium> stadiums) {}
+    private record GroupsEnvelope(List<GroupDto> groups) {}
+    private record TeamEnvelope(TeamDto team) {}
+    private record TeamsEnvelope(List<TeamDto> teams) {}
+    private record GameEnvelope(GameDto game) {}
+    private record GamesEnvelope(List<GameDto> games) {}
+    private record StadiumEnvelope(StadiumDto stadium) {}
+    private record StadiumsEnvelope(List<StadiumDto> stadiums) {}
 }
