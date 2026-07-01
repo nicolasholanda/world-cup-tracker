@@ -65,4 +65,10 @@ public class Game {
 
     @Column("away_team_name_fa")
     private String awayTeamNameFa;
+
+    @Column("home_team_label")
+    private String homeTeamLabel;
+
+    @Column("away_team_label")
+    private String awayTeamLabel;
 }
