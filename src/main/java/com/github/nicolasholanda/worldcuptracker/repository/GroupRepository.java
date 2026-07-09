@@ -1,7 +1,7 @@
 package com.github.nicolasholanda.worldcuptracker.repository;
 
 import com.github.nicolasholanda.worldcuptracker.model.entity.Group;
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.ListCrudRepository;
 
-public interface GroupRepository extends CrudRepository<Group, String> {
+public interface GroupRepository extends ListCrudRepository<Group, String> {
 }
