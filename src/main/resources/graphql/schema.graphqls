@@ -3,6 +3,10 @@ type Query {
     game(id: ID!): Game
 }
 
+type Subscription {
+    liveGames: [Game!]!
+}
+
 type Game {
     id: ID!
     homeTeam: Team

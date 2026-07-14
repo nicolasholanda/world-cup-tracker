@@ -2,13 +2,16 @@ package com.github.nicolasholanda.worldcuptracker.controller;
 
 import com.github.nicolasholanda.worldcuptracker.model.entity.Game;
 import com.github.nicolasholanda.worldcuptracker.model.entity.Team;
+import com.github.nicolasholanda.worldcuptracker.service.GameUpdatePublisher;
 import com.github.nicolasholanda.worldcuptracker.service.WorldCupService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.BatchMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.graphql.data.method.annotation.SchemaMapping;
+import org.springframework.graphql.data.method.annotation.SubscriptionMapping;
 import org.springframework.stereotype.Controller;
+import reactor.core.publisher.Flux;
 
 import java.util.List;
 import java.util.Map;
@@ -22,6 +25,7 @@ import java.util.stream.Collectors;
 public class GameController {
 
     private final WorldCupService worldCupService;
+    private final GameUpdatePublisher gameUpdatePublisher;
 
     @QueryMapping
     public List<Game> games(@Argument String group,
@@ -34,6 +38,11 @@ public class GameController {
     @QueryMapping
     public Game game(@Argument String id) {
         return worldCupService.game(id);
+    }
+
+    @SubscriptionMapping
+    public Flux<List<Game>> liveGames() {
+        return gameUpdatePublisher.stream();
     }
 
     @SchemaMapping

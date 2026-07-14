@@ -51,6 +51,7 @@ public class RefreshService {
     private final TeamMapper teamMapper;
     private final GameMapper gameMapper;
     private final MatchTableMapper matchTableMapper;
+    private final GameUpdatePublisher gameUpdatePublisher;
 
     @Scheduled(fixedRateString = "${refresh.static.rate}")
     public void refreshStaticResources() {
@@ -81,6 +82,7 @@ public class RefreshService {
 
     void refreshGames() {
         refresh("games", apiClient::getGames, gameMapper::toEntity, Game::getId, gameRepository);
+        gameUpdatePublisher.publish(gameRepository.findAll());
     }
 
     void refreshMatchTables() {
