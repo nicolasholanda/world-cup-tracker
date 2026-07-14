@@ -1,43 +1,6 @@
 type Query {
-    groups: [Group!]!
-    group(name: String!): Group
-    teams(group: String): [Team!]!
-    team(id: ID!): Team
     games(group: String, matchday: String, type: String, finished: Boolean): [Game!]!
     game(id: ID!): Game
-    stadiums: [Stadium!]!
-    stadium(id: ID!): Stadium
-}
-
-type Group {
-    id: ID!
-    name: String!
-    winner: Team
-    runnerUp: Team
-    standings: [Standing!]!
-    games: [Game!]!
-}
-
-type Standing {
-    team: Team
-    matchesPlayed: Int
-    wins: Int
-    draws: Int
-    losses: Int
-    goalsFor: Int
-    goalsAgainst: Int
-    goalDifference: Int
-    points: Int
-}
-
-type Team {
-    id: ID!
-    name: String
-    flag: String
-    fifaCode: String
-    iso2: String
-    groupName: String
-    games: [Game!]!
 }
 
 type Game {
@@ -48,7 +11,6 @@ type Game {
     awayTeamLabel: String
     homeScore: String
     awayScore: String
-    stadium: Stadium
     group: String
     matchday: String
     localDate: String
@@ -57,11 +19,9 @@ type Game {
     type: String
 }
 
-type Stadium {
+type Team {
     id: ID!
     name: String
-    city: String
-    country: String
-    capacity: Int
-    games: [Game!]!
+    flag: String
+    fifaCode: String
 }
