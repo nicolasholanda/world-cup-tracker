@@ -56,23 +56,23 @@ public class GameController {
     }
 
     @BatchMapping
-    public List<Team> homeTeam(List<Game> games) {
+    public Map<Game, Team> homeTeam(List<Game> games) {
         return resolveTeams(games, Game::getHomeTeamId);
     }
 
     @BatchMapping
-    public List<Team> awayTeam(List<Game> games) {
+    public Map<Game, Team> awayTeam(List<Game> games) {
         return resolveTeams(games, Game::getAwayTeamId);
     }
 
-    private List<Team> resolveTeams(List<Game> games, Function<Game, String> idExtractor) {
+    private Map<Game, Team> resolveTeams(List<Game> games, Function<Game, String> idExtractor) {
         Set<String> teamIds = games.stream()
                 .map(idExtractor)
                 .filter(Objects::nonNull)
                 .collect(Collectors.toSet());
         Map<String, Team> teams = worldCupService.teamsByIds(teamIds);
         return games.stream()
-                .map(game -> teams.get(idExtractor.apply(game)))
-                .toList();
+                .filter(game -> teams.containsKey(idExtractor.apply(game)))
+                .collect(Collectors.toMap(Function.identity(), game -> teams.get(idExtractor.apply(game))));
     }
 }
